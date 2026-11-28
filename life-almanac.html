@@ -245,7 +245,7 @@ const ITEMCFG={
 const inr=n=>'₹'+Math.round(+n||0).toLocaleString('en-IN');
 const spendOn=k=>S.items.filter(x=>x.area==='money'&&x.sub==='expenses'&&(x.d||'').startsWith(k)).reduce((a,x)=>a+(+x.amount||0),0);
 const daysTo=k=>k?Math.round((new Date(k+'T00:00')-new Date(TODAY+'T00:00'))/864e5):null;
-const EXPCATS=['Food and dining','Groceries','Fuel and car','Shopping','Bills and utilities','Travel','Health','Entertainment','Photography','Books','Stamps and coins','Other'];
+const EXPCATS=['Food and dining','Groceries','Local shops','Fuel and car','Shopping','Bills and utilities','Subscriptions','Travel','Health','Entertainment','Photography','Books','Stamps and coins','To confirm','Other'];
 Object.assign(ITEMCFG,{
  'money/expenses':{title:'By month and day',ph:'Add an expense, like Lunch at Meghana’s',levels:[{key:x=>(x.d||'').slice(0,7)||'No date',label:k=>k==='No date'?k:`${MONTHS[+k.slice(5,7)-1]} ${k.slice(0,4)} · ${inr(spendOn(k))}`,navLabel:k=>k==='No date'?k:`${MONTHS[+k.slice(5,7)-1].slice(0,3)} ${k.slice(0,4)}`,order:(a,b)=>b.localeCompare(a),nav:true,openBy:(k,dp)=>dp===0&&k===TODAY.slice(0,7)},{key:x=>x.d||'No date',label:k=>k==='No date'?k:`${new Date(k+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} · ${inr(spendOn(k))}`,order:(a,b)=>b.localeCompare(a),openBy:k=>k===TODAY}],fields:[['d','Date','date'],['amount','Amount (₹)','number'],['category','Category','select',EXPCATS],['method','Paid with','text','UPI, card ending 1234'],['source','From','text','Bank alert email']],meta:x=>[x.category,x.method].filter(Boolean).join(' · '),right:x=>`<span class="r">${inr(x.amount)}</span>`},
  'money/subscriptions':{title:'Subscriptions',ph:'Add a subscription, like Netflix',levels:[{key:x=>x.status==='Cancelled'?'Cancelled':'Active',order:ordr(['Active','Cancelled']),openBy:k=>k==='Active'}],fields:[['renew','Next renewal','date'],['amount','Amount (₹)','number'],['freq','Billed','select',['Monthly','Quarterly','Yearly','Other']],['method','Paid with'],['status','Status','select',['Active','Cancelled']],['url','Manage at','url']],meta:x=>[x.renew?'Renews '+fmtD(x.renew)+(daysTo(x.renew)!=null&&daysTo(x.renew)>=0&&daysTo(x.renew)<=30?' (in '+daysTo(x.renew)+' days)':''):'',x.freq].filter(Boolean).join(' · '),right:x=>x.amount?`<span class="r">${inr(x.amount)}</span>`:''},
@@ -614,7 +614,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 {const fs=ls.get('la-fs');if(fs)document.documentElement.style.setProperty('--fs',fs+'px')}
 {const c=ls.get('la-cache');if(c){try{S=norm(JSON.parse(c))}catch(_){}}}
 if(location.search&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.hash);
-const BUILD='2026-11-28b';
+const BUILD='2026-11-28c';
 (async()=>{if(!/^https?:$/.test(location.protocol))return;try{const t=await (await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const k='la-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}}catch(_){}})();
 window.__la={applyOps,Folder,connect,get S(){return S}};
 render();

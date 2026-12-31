@@ -58,6 +58,31 @@ a{color:inherit}button{font-family:inherit}
 .page{padding:6px clamp(16px,2.4vw,44px) 70px;max-width:2300px}
 .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;align-items:start;margin-bottom:18px}
 .col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.cat-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 16px;overflow:hidden}
+.cat-sum>div{padding:16px 20px;border-left:1px solid var(--line)}.cat-sum>div:first-child{border-left:0}
+.cat-sum strong{display:block;font-size:1.7rem;font-weight:700;letter-spacing:-.02em;color:var(--stamps);font-variant-numeric:tabular-nums}.cat-sum strong small{font-size:.9rem;color:var(--faint);font-weight:600}
+.cat-sum span{color:var(--mute);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.cat-card{padding:0!important;overflow:hidden}
+.cat-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap}
+.cat-c{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.cat-c em{font-style:normal;color:var(--faint);font-variant-numeric:tabular-nums}
+.cat-c.on{background:var(--kc,var(--ink));border-color:var(--kc,var(--ink));color:#fff}.cat-c.on em{color:rgba(255,255,255,.8)}
+#catq{flex:0 1 260px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.cat-wrap{overflow-x:auto}
+table.cat{width:100%;border-collapse:collapse;font-size:.92rem}
+table.cat thead th{position:sticky;top:0;background:var(--soft);text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);z-index:1}
+table.cat td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.cat-r{cursor:pointer}tr.cat-r:hover td{background:var(--soft)}
+tr.cat-y th{text-align:left;padding:18px 12px 8px;font-size:1rem;font-weight:700;letter-spacing:-.01em;border-bottom:2px solid var(--stamps);color:var(--ink)}
+tr.cat-y th em{font-style:normal;font-weight:500;color:var(--faint);font-size:.8rem;margin-left:10px}
+.cat-no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--mute);white-space:nowrap}
+.cat-th{width:56px}.cat-th img,.cat-ph{width:44px;height:44px;border-radius:8px;object-fit:cover;display:block;background:var(--soft)}.cat-ph{border:1px dashed var(--line)}
+.cat-t b{display:block;font-weight:600}.cat-t small{color:var(--faint);font-size:.78rem}
+.cat-k{display:inline-block;font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap;background:color-mix(in srgb,var(--kc) 12%,transparent);color:color-mix(in srgb,var(--kc) 85%,var(--ink))}
+.cat-d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}.cat-n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.cat-b{width:24px;text-align:center}
+@media (max-width:1100px){.cat-hide{display:none}.cat-sum{grid-template-columns:repeat(3,1fr)}.cat-sum>div:nth-child(4){border-left:0}.cat-sum>div:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:640px){.cat-sum{grid-template-columns:repeat(2,1fr)}.cat-no{display:none}}
 .col .card{margin:0}
 .phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
 .phgrid>*{aspect-ratio:4/3;border-radius:10px;object-fit:cover;width:100%;background:var(--soft);display:block}
@@ -224,14 +249,14 @@ const HEIGHT_M=1.9;
 const AREAS=[
 {id:'fitness',grp:'p',icon:'heart',n:'Health and fitness',ic:'Fi',c:'var(--fitness)',subs:[['body','Body and weight'],['workouts','Workouts'],['food','Food']]},
 {id:'photo',grp:'p',icon:'camera',n:'Photography and birding',ic:'Ph',c:'var(--photo)',subs:[['gear','Gear'],['birding','Birding'],['photos','Photos and shoots'],['skills','Skills to learn'],['wishlist','Wishlist']]},
-{id:'stamps',grp:'c',icon:'stamp',n:'Stamps and coins',ic:'St',c:'var(--stamps)',subs:[['issues2026','India Post 2026'],['stamps','Stamps'],['coins','Coins'],['toget','To get']]},
+{id:'stamps',grp:'c',icon:'stamp',n:'Stamps and coins',ic:'St',c:'var(--stamps)',subs:[['catalogue','Catalogue'],['issues2026','India Post 2026'],['stamps','Stamps'],['coins','Coins'],['toget','To get']]},
 {id:'patents',grp:'k',icon:'bulb',n:'Patents and papers',ic:'Pa',c:'var(--patents)',subs:[['pipeline','Pipeline'],['conferences','Conferences 2027'],['actions','Next steps']]},
 {id:'learning',grp:'p',icon:'cap',n:'Learning',ic:'Le',c:'var(--learning)',subs:[['reading','Reading list'],['topics','Study topics']]},
 {id:'books',grp:'c',icon:'book',n:'Books',ic:'Bo',c:'var(--books)',subs:[['owned','My books'],['want','Want to get']]},
 {id:'home',grp:'h',icon:'house',n:'Home and DIY',ic:'Ho',c:'var(--home)',subs:[['projects','Projects'],['errands','Errands']]},
 {id:'money',grp:'c',icon:'money',n:'Money and admin',ic:'₹',c:'var(--money)',subs:[['expenses','Expenses'],['hair','VB Hair Studio'],['ahs','Advanced Hair Studio'],['hairpre','Earlier hair clinics'],['car','Innova Hycross'],['streaming','Subscriptions & utilities'],['subscriptions','Subscriptions'],['bills','Bills'],['warranties','Warranties']]}];
 const AC=Object.fromEntries(AREAS.map(a=>[a.id,a]));
-const DEFSUB={fitness:'body',photo:'skills',stamps:'toget',patents:'actions',learning:'topics',books:'want',home:'errands',money:'bills'};
+const DEFSUB={fitness:'body',photo:'skills',stamps:'catalogue',patents:'actions',learning:'topics',books:'want',home:'errands',money:'bills'};
 const ordr=list=>(x,y)=>{const a=list.indexOf(x),b=list.indexOf(y);return (a<0?99:a)-(b<0?99:b)||String(x).localeCompare(String(y))};
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const BANDS=['Upcoming walks','Group walks','Near home (under 15 km)','In the city (under 40 km)','Day trips (under 150 km)','Weekend trips (under 500 km)','Other'];
@@ -269,8 +294,8 @@ ITEMCFG['money/ahs']=Object.assign({},ITEMCFG['money/hair'],{ph:'Add a payment, 
 const cfgOf=x=>ITEMCFG[x.area+'/'+x.sub];
 const TYPES={checklist:'Checklist',reading:'Reading list',progress:'Progress tracker'};
 const STAGES=['Idea','Drafting','Locked','Submitted','Filed'];
-const KINDS=['Special cancellation','Special cover','Miniature sheet','Stamp','First day cover','Coin'];
-const KINDPL={'Special cancellation':'Special cancellations','Special cover':'Special covers','Miniature sheet':'Miniature sheets','Stamp':'Stamps','First day cover':'First day covers','Coin':'Coins'};const kindPl=k=>KINDPL[k]||k;
+const KINDS=['Special cancellation','Special cover','Miniature sheet','Sheetlet','Stamp','First day cover','Picture postcards','To sort','Coin'];
+const KINDPL={'Special cancellation':'Special cancellations','Special cover':'Special covers','Miniature sheet':'Miniature sheets','Sheetlet':'Sheetlets','Stamp':'Stamps','First day cover':'First day covers','Picture postcards':'Picture postcards','To sort':'To sort','Coin':'Coins'};const kindPl=k=>KINDPL[k]||k;
 const ST={todo:['To do','var(--todo)'],wait:['Waiting','var(--wait)'],late:['Overdue','var(--late)'],done:['Done','var(--done)']};
 /* ================= helpers ================= */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -390,6 +415,7 @@ const statusOrder=['late','todo','wait','done'];
 function spec(a,s){const type=s.builtin?a.id+'/'+s.id:'custom/'+(s.type||'checklist');const sub=s.builtin?'':s.id;
  const taskTree={coll:'tasks',items:tasksOf(a.id,s.id),levels:[{key:t=>tStat(t),label:k=>ST[k][0],order:(x,y)=>statusOrder.indexOf(x)-statusOrder.indexOf(y),closed:k=>k==='done',openBy:k=>k==='late'||k==='todo'}],leaf:taskLeaf};
  if(ITEMCFG[type]){const c=ITEMCFG[type];return {type,coll:'items',cfg:c,items:S.items.filter(x=>x.area===a.id&&x.sub===s.id).sort(c.sortBy||(()=>0)),levels:c.levels.map(l=>({label:k=>k,...l})),leaf:itemLeaf}}
+ if(type==='stamps/catalogue')return {type,coll:'stamps',items:S.stamps.filter(x=>!isCoin(x)),levels:[],leaf:stampLeaf,tasks:false};
  if(type==='stamps/stamps'||type==='stamps/coins'){const coin=type==='stamps/coins';return {type,coll:'stamps',items:S.stamps.filter(x=>coin?isCoin(x):!isCoin(x)),levels:coin?[{key:x=>x.owned===false?'Wishlist':(x.country||'India'),label:k=>k,order:(x,y)=>x==='Wishlist'?1:y==='Wishlist'?-1:x==='India'?-1:y==='India'?1:x.localeCompare(y),nav:true},{key:x=>x.d?x.d.slice(0,4):(x.year||'Year not set'),label:k=>k,order:(x,y)=>y.localeCompare(x)}]:[{key:x=>x.kind||'Stamp',label:k=>kindPl(k),navLabel:k=>kindPl(k),order:(x,y)=>KINDS.indexOf(x)-KINDS.indexOf(y),nav:true},{key:x=>x.owned===false?'Wishlist':(x.country||'India'),label:k=>k,order:(x,y)=>x==='Wishlist'?1:y==='Wishlist'?-1:x==='India'?-1:y==='India'?1:x.localeCompare(y)},{key:x=>x.d?x.d.slice(0,4):(x.year||'Year not set'),label:k=>k,order:(x,y)=>y.localeCompare(x)}],leaf:stampLeaf,tasks:false}}
  if(type==='patents/pipeline')return {type,coll:'projects',items:S.projects.filter(p=>p.area==='patents'),levels:[{key:p=>p.stage||'Idea',label:k=>k,order:(x,y)=>STAGES.indexOf(x)-STAGES.indexOf(y),nav:true}],leaf:projLeaf};
  if(type==='learning/reading'||type==='custom/reading')return {type,coll:'reading',items:S.reading.filter(x=>(x.sub||'')===sub),levels:[{key:x=>x.group||'Unsorted',label:k=>k,order:(x,y)=>x==='Unsorted'?1:y==='Unsorted'?-1:x.localeCompare(y),nav:true},{key:x=>x.read?'Read':'To read',label:k=>k,order:(x,y)=>x==='To read'?-1:1,openBy:k=>k==='To read'}],leaf:readLeaf};
@@ -403,6 +429,37 @@ const ck=(on,act,id,label)=>`<button class="chk ${on?'on':''}" data-act="${act}"
 const badge=(t,c)=>`<span class="badge" style="--bc:${c}">${esc(t)}</span>`;
 const thumb=x=>x.img?`<img class="th" data-photo="${esc(x.img)}" alt="">`:'';
 function taskLeaf(t){const st=tStat(t);return `<div class="lf ${st==='done'?'done':''} ${sel&&sel.id===t.id?'sel':''}" data-sel="tasks" data-id="${esc(t.id)}" tabindex="0">${ck(st==='done','task',t.id,'Done: '+t.t)}${thumb(t)}<div class="t"><b>${esc(t.t)}</b><small>${esc([t.place,t.note].filter(Boolean).join(' · '))}</small></div>${st!=='todo'&&st!=='done'?badge(ST[st][0],ST[st][1]):''}<span class="r">${t.due?fmtD(t.due):''}</span></div>`}
+
+const catNo=x=>'LA-'+String(x.no||0).padStart(4,'0');
+const KCOL={'Special cancellation':'#c2410c','Special cover':'#b91c1c','Miniature sheet':'#1d4ed8','Sheetlet':'#6d28d9','Stamp':'#0f766e','First day cover':'#a16207','Picture postcards':'#15803d','To sort':'#64748b'};
+let catK=ls.get('la-catk')||'';
+const rupees=x=>{const n=parseFloat(String(x.cost||'').replace(/[^\d.]/g,''));return isNaN(n)?0:n};
+function catView(head,items){const own=items.filter(x=>x.owned!==false);
+ const sorted=[...own].sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.bought||'').localeCompare(a.bought||'')||(b.no||0)-(a.no||0));
+ const pieces=own.reduce((t,x)=>t+(+x.qty||1),0),spent=own.reduce((t,x)=>t+rupees(x),0),shot=own.filter(x=>x.img).length;
+ const kinds=KINDS.filter(k=>k!=='Coin'&&own.some(x=>x.kind===k));
+ const fmtL=d=>d?new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
+ const groups=[];for(const x of sorted){const g=x.d?x.d.slice(0,4):'nodate';let G=groups.find(y=>y.g===g);if(!G)groups.push(G={g,items:[]});G.items.push(x)}
+ const row=x=>`<tr class="cat-r" data-sel="stamps" data-id="${esc(x.id)}" data-kind="${esc(x.kind||'')}" data-q="${esc([x.t,x.kind,x.src,x.issuer,catNo(x)].join(' ').toLowerCase())}" tabindex="0">
+  <td class="cat-no">${catNo(x)}</td>
+  <td class="cat-th">${x.img?`<img data-photo="${esc(x.img)}" alt="">`:`<span class="cat-ph" title="No photo yet"></span>`}</td>
+  <td class="cat-t"><b>${esc(x.t)}</b><small>${esc([x.issuer,x.src].filter(Boolean).join(' · '))}</small></td>
+  <td><span class="cat-k" style="--kc:${KCOL[x.kind]||'#64748b'}">${esc(x.kind||'—')}</span></td>
+  <td class="cat-d">${x.d?fmtL(x.d):'<span class="muted">—</span>'}</td>
+  <td class="cat-d cat-hide">${x.bought?fmtL(x.bought):'<span class="muted">—</span>'}</td>
+  <td class="cat-n cat-hide">${+x.qty||1}</td>
+  <td class="cat-n">${rupees(x)?inr(rupees(x)):'<span class="muted">—</span>'}</td>
+  <td class="cat-b">${x.bill?'<span title="Bill attached">🧾</span>':''}</td></tr>`;
+ const body=groups.map(G=>`<tbody class="cat-g"><tr class="cat-y"><th colspan="9"><span>${G.g==='nodate'?'Issue date to be added':G.g}</span><em>${G.items.length} item${G.items.length===1?'':'s'}</em></th></tr>${G.items.map(row).join('')}</tbody>`).join('');
+ const chip=(k,l,n)=>`<button type="button" class="cat-c ${catK===k?'on':''}" data-catk="${esc(k)}" ${k?`style="--kc:${KCOL[k]||'#64748b'}"`:''}>${esc(l)}<em>${n}</em></button>`;
+ return head+`<div class="cat-sum">
+  <div><strong>${own.length}</strong><span>Items</span></div><div><strong>${pieces}</strong><span>Pieces</span></div><div><strong>${inr(spent)}</strong><span>Spent</span></div><div><strong>${shot}<small>/${own.length}</small></strong><span>Photographed</span></div><div><strong>${own.filter(x=>x.d).length}<small>/${own.length}</small></strong><span>Issue date known</span></div></div>
+ <div class="card cat-card"><div class="cat-bar"><div class="cat-chips">${chip('','All',own.length)}${kinds.map(k=>chip(k,kindPl(k),own.filter(x=>x.kind===k).length)).join('')}</div><input id="catq" type="search" placeholder="Search the catalogue" aria-label="Search the catalogue"></div>
+ <div class="cat-wrap"><table class="cat"><thead><tr><th>No.</th><th></th><th>Item</th><th>Type</th><th>Issued</th><th class="cat-hide">Acquired</th><th class="cat-hide cat-n">Qty</th><th class="cat-n">Price</th><th></th></tr></thead>${body}</table><div class="empty cat-none" hidden>No items match.</div></div>
+ <p class="muted" style="font-size:.82rem;margin:12px 2px 0">Newest issues first; items whose issue date isn’t recorded yet are at the end. Tap an item to see its photo and bill, or to add a photo.</p></div>`}
+function catFilter(){const q=($('catq')?.value||'').trim().toLowerCase();let any=0;document.querySelectorAll('tbody.cat-g').forEach(g=>{let n=0;g.querySelectorAll('tr.cat-r').forEach(r=>{const ok=(!catK||r.dataset.kind===catK)&&(!q||r.dataset.q.includes(q));r.hidden=!ok;if(ok)n++});g.hidden=!n;const em=g.querySelector('.cat-y em');if(em)em.textContent=n+' item'+(n===1?'':'s');any+=n});const no=document.querySelector('.cat-none');if(no)no.hidden=!!any;document.querySelectorAll('.cat-c').forEach(c=>c.classList.toggle('on',c.dataset.catk===catK))}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-catk]');if(!c)return;e.preventDefault();e.stopPropagation();catK=c.dataset.catk;ls.set('la-catk',catK);catFilter()},true);
+document.addEventListener('input',e=>{if(e.target.id==='catq')catFilter()});
 function stampLeaf(x){return `<div class="lf ${sel&&sel.id===x.id?'sel':''}" data-sel="stamps" data-id="${esc(x.id)}" tabindex="0">${thumb(x)}<div class="t"><b>${esc(x.t)}</b><small>${esc([x.kind,x.d?fmtD(x.d):'',x.issuer,x.loc].filter(Boolean).join(' · '))}</small></div>${x.owned===false?badge('Wishlist','var(--wait)'):''}</div>`}
 function readLeaf(x){return `<div class="lf ${sel&&sel.id===x.id?'sel':''}" data-sel="reading" data-id="${esc(x.id)}" tabindex="0">${ck(x.read,'read',x.id,'Read: '+x.t)}<div class="t"><b>${esc(x.t)}</b><small>${esc([host(x.url),x.note].filter(Boolean).join(' · '))}</small></div>${safeUrl(x.url)?`<a class="lk" href="${safeUrl(x.url)}" target="_blank" rel="noopener" data-stop="1">Open ↗</a>`:''}</div>`}
 function projLeaf(p){return `<div class="lf ${sel&&sel.id===p.id?'sel':''}" data-sel="projects" data-id="${esc(p.id)}" tabindex="0">${thumb(p)}<div class="t"><b>${esc(p.t)}</b><small>${esc([p.kind&&p.area==='patents'?p.kind:'',p.note].filter(Boolean).join(' · '))}</small></div>${p.area==='patents'?`<span class="r">${p.due?fmtD(p.due):''}</span>`:`<span class="r" style="--c:${AC[p.area]?.c}"><span class="mini"><i style="width:${p.progress||0}%"></i></span>${p.progress||0}%</span>`}</div>`}
@@ -560,6 +617,7 @@ ${Object.keys(months).map(m=>{const p='body/'+m;const o=openSet.has(p)||(!openSe
   return head+`<div class="grid2"><div class="card"><h2>Today</h2><div class="hrow"><span>Calories</span><div class="track"><i style="width:${kc/mx*100}%;background:var(--fitness)"></i></div><b>${kc}${F.kcalT?' / '+F.kcalT:''}</b></div><div class="hrow"><span>Protein</span><div class="track"><i style="width:${pr/mp*100}%;background:var(--fitness)"></i></div><b>${pr}${F.protT?' / '+F.protT:''} g</b></div>${F.kcalT||F.protT?'':'<p class="muted" style="font-size:.85rem">Set targets under Body and weight.</p>'}</div>
 <div class="card"><h2>Log a meal</h2><form class="add" id="f-food"><input type="text" name="t" placeholder="What you ate" aria-label="Meal"><input type="number" name="kcal" placeholder="kcal" aria-label="Calories"><input type="number" name="p" placeholder="Protein g" aria-label="Protein"><button class="btn">Log</button></form></div></div>
 <div class="card"><h2>Meals by day</h2>${Object.keys(days).map((k,i)=>{const p='food/'+k;const o=openSet.has(p)||(!openSet.has('!'+p)&&i===0);return `<details class="gt" data-p="${p}" ${o?'open':''}><summary><span class="cv">${chev}</span>${k===TODAY?'Today':fmtD(k)}<span class="cnt">${days[k].reduce((x2,f)=>x2+(f.kcal||0),0)} kcal · ${days[k].reduce((x2,f)=>x2+(f.p||0),0)} g</span></summary><div class="gb">${days[k].map(f=>`<div class="lf" style="cursor:default"><div class="t"><b>${esc(f.t||'Meal')}</b></div><span class="r">${f.kcal||0} kcal · ${f.p||0} g</span><button class="x" data-act="delfood" data-id="${esc(f.id)}" aria-label="Delete">×</button></div>`).join('')}</div></details>`}).join('')||'<div class="empty">Nothing logged yet.</div>'}</div>`}
+ if(a.id==='stamps'&&s.id==='catalogue')return catView(head,sp.items);
  if(sp.coll==='stamps'){const coin=s.id==='coins';const owned=sp.items.filter(i=>i.owned!==false);const kinds=coin?[]:KINDS.filter(k=>k!=='Coin');
   return head+`<div class="tiles">${(coin?[['Coins',owned.length],['Countries',new Set(owned.map(i=>i.country||'India')).size],['Wishlist',sp.items.length-owned.length],['Added this week',owned.filter(i=>inWeek(i.added)).length]]:[['Cancellations',owned.filter(i=>i.kind==='Special cancellation').length,'Special cancellation'],['Special covers',owned.filter(i=>i.kind==='Special cover').length,'Special cover'],['Miniature sheets',owned.filter(i=>i.kind==='Miniature sheet').length,'Miniature sheet'],['Stamps',owned.filter(i=>i.kind==='Stamp').length,'Stamp'],['Countries',new Set(owned.map(i=>i.country||'India')).size]]).map(([l,v,k])=>k?`<a class="tile" href="${hashOf('stamps',s.id,k)}" style="color:var(--stamps);text-decoration:none;${r.g===k?'outline:2px solid var(--stamps);':''}"><strong style="font-size:1.7rem">${v}</strong><span>${l}</span></a>`:`<div class="tile" style="color:var(--stamps)"><strong style="font-size:1.7rem">${v}</strong><span>${l}</span></div>`).join('')}</div>`+
   treeCard(r.g?esc(kindPl(r.g))+', by country and year':(s.id==='coins'?'By country and year':'By type, country and year'),`<form class="add" id="f-stamp" data-coin="${coin?1:0}"><input type="text" name="t" placeholder="${coin?'Add a coin, like ₹20 2019 Bharat':'Add an item, like World Television Day'}" required aria-label="Item">${coin?'':`<select name="kind" aria-label="Kind">${kinds.map(k=>`<option${r.g===k?' selected':''}>${k}</option>`).join('')}</select>`}<input type="text" name="country" list="countries" placeholder="Country" value="${esc(coin&&r.g&&r.g!=='Wishlist'?r.g:'India')}" aria-label="Country" style="flex:0 1 9em"><input type="date" name="d" aria-label="Issue date"><select name="owned" aria-label="Status"><option value="1">Have it</option><option value="0">Wishlist</option></select><button class="btn">Add</button></form><datalist id="countries">${[...new Set(S.stamps.map(i=>i.country||'India'))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`)+
@@ -590,11 +648,12 @@ function itemHTML(){const x=getItem();if(!x)return null;const C=sel.coll;const a
  if(C==='items'){path=a?`${a.n} / ${a.subs.find(z=>z[0]===x.sub)?.[1]||''}`:'';top=safeUrl(x.url)?`<a class="openlink" href="${safeUrl(x.url)}" target="_blank" rel="noopener"><span>Open website ↗</span><small>${esc(host(x.url))}</small></a>`:'';f=itemFields(x)}
  if(C==='tasks'){const subs=a?subsOf(a):[];path=a?`${a.n} / ${subs.find(s=>s.id===tSub(x))?.n||''}`:'';f=fld('Status',selF('status',x.status,[['open','To do'],['waiting','Waiting'],['done','Done']]))+fld('Section',selF('area',x.area,AREAS.map(z=>[z.id,z.n])))+(subs.length?fld('Part',selF('sub',tSub(x),subs.map(s=>[s.id,s.n]))):'')+fld('Where',inp('place',x.place,'text','placeholder="Place"'))+fld('Due',inp('due',x.due,'date'))+fld('Added',`<span>${fmtD(x.added)||'–'}</span>`)}
  if(C==='reading'){path=`Learning / ${esc(x.group||'Unsorted')}`;top=safeUrl(x.url)?`<a class="openlink" href="${safeUrl(x.url)}" target="_blank" rel="noopener"><span>Open link ↗</span><small>${esc(host(x.url))}</small></a>`:'';f=fld('Read',selF('read',x.read?'1':'0',[['0','Not yet'],['1','Read']]))+fld('Topic',inp('group',x.group,'text','list="groups"'))+fld('Link',inp('url',x.url,'url'))+fld('Added',`<span>${fmtD(x.added)||'–'}</span>`)+(x.read?fld('Read on',`<span>${fmtD(x.readOn)||'–'}</span>`):'')}
- if(C==='stamps'){path=`${isCoin(x)?'Coins':'Stamps'} / ${esc(x.country||'India')} / ${x.d?x.d.slice(0,4):'Year not set'}`;f=fld('Kind',selF('kind',x.kind,KINDS))+fld('Country',inp('country',x.country||'India','text','list="countries"'))+fld('Issue date',inp('d',x.d,'date'))+fld('Status',selF('owned',x.owned===false?'0':'1',[['1','Have it'],['0','Wishlist']]))+fld('Issued by',inp('issuer',x.issuer,'text','placeholder="Karnataka Postal Circle"'))+fld('Where kept',inp('loc',x.loc,'text','placeholder="Album 1, page 4"'))+fld('Paid',inp('cost',x.cost,'text','placeholder="₹"'))}
+ if(C==='stamps'){path=`${isCoin(x)?'Coins':'Stamps'} / ${esc(x.country||'India')} / ${x.d?x.d.slice(0,4):'Year not set'}`;f=fld('Kind',selF('kind',x.kind,KINDS))+fld('Country',inp('country',x.country||'India','text','list="countries"'))+fld('Issue date',inp('d',x.d,'date'))+fld('Status',selF('owned',x.owned===false?'0':'1',[['1','Have it'],['0','Wishlist']]))+fld('Issued by',inp('issuer',x.issuer,'text','placeholder="Karnataka Postal Circle"'))+fld('Where kept',inp('loc',x.loc,'text','placeholder="Album 1, page 4"'))+fld('Paid',inp('cost',x.cost,'text','placeholder="₹"'))+fld('Quantity',inp('qty',x.qty||1,'number','min="1"'))+fld('Acquired',inp('bought',x.bought,'date'))+fld('Source',inp('src',x.src,'text','placeholder="Philatelic Bureau counter"'))+(x.no?fld('Catalogue no.',`<span>${catNo(x)}</span>`):'')}
  if(C==='projects'){path=a?a.n:'';f=x.area==='patents'?fld('Stage',selF('stage',x.stage,STAGES))+fld('Kind',selF('kind',x.kind||'Patent',['Patent','Paper']))+fld('Target',inp('due',x.due,'date')):fld('Progress',`<span style="display:flex;gap:10px;align-items:center"><input type="range" min="0" max="100" step="5" data-f="progress" value="${x.progress||0}" aria-label="Progress"><b style="min-width:3em">${x.progress||0}%</b></span>`)+fld('Target',inp('due',x.due,'date'))}
  if(C==='topics'){path='Learning / Study topics';f=fld('Progress',`<span style="display:flex;gap:10px;align-items:center"><input type="range" min="0" max="100" step="5" data-f="p" value="${x.p||0}" aria-label="Progress"><b style="min-width:3em">${x.p||0}%</b></span>`)}
  const photo=x.img?`<div class="photo"><img data-photo="${esc(x.img)}" alt="${esc(x.t)}"><button class="rm" type="button" data-act="rmimg">Remove photo</button></div>`:B.photos&&connected?`<button class="ph" type="button" data-act="addimg">+ Add a photo</button>`:'';
- return `<div class="dh"><span class="crumb" style="margin:0">${path}</span><button class="x" data-act="close" aria-label="Close">×</button></div><div class="db"><textarea class="dtitle" data-f="t" rows="1" aria-label="Title">${esc(x.t)}</textarea>${top}${photo}${f}<label style="display:block;margin-top:16px"><span class="muted" style="font-size:.85rem;display:block;margin-bottom:6px">${C==='reading'?'Takeaways':'Notes'}</span><textarea data-f="note" rows="5" placeholder="${C==='reading'?'What you took from it':'Anything worth remembering'}">${esc(x.note||'')}</textarea></label><div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px"><span class="muted" style="font-size:.8rem">${x.updated?'Edited '+fmtD(x.updated):''}</span><button class="btn danger" data-act="delitem">Delete</button></div></div>`}
+ const billImg=C==='stamps'&&x.bill?`<div class="muted" style="font-size:.85rem;margin:16px 0 -4px">Bill</div><div class="photo"><img data-photo="${esc(x.bill)}" alt="Bill for ${esc(x.t)}"></div>`:'';
+ return `<div class="dh"><span class="crumb" style="margin:0">${path}</span><button class="x" data-act="close" aria-label="Close">×</button></div><div class="db"><textarea class="dtitle" data-f="t" rows="1" aria-label="Title">${esc(x.t)}</textarea>${top}${photo}${f}${billImg}<label style="display:block;margin-top:16px"><span class="muted" style="font-size:.85rem;display:block;margin-bottom:6px">${C==='reading'?'Takeaways':'Notes'}</span><textarea data-f="note" rows="5" placeholder="${C==='reading'?'What you took from it':'Anything worth remembering'}">${esc(x.note||'')}</textarea></label><div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px"><span class="muted" style="font-size:.8rem">${x.updated?'Edited '+fmtD(x.updated):''}</span><button class="btn danger" data-act="delitem">Delete</button></div></div>`}
 function storageHTML(){const mode=ls.get('la-mode');const fsOK='showDirectoryPicker' in window;const httpOK=/^https?:$/.test(location.protocol);
  return `<div class="dh"><span class="crumb" style="margin:0">Storage and backup</span><button class="x" data-act="close" aria-label="Close">×</button></div><div class="db"><p class="muted" style="font-size:.9rem;margin-top:0">Your data is one file, <b>${DATA_FILE}</b>. When you tell Claude things in chat, it updates that file for you; the page picks up the change when you come back to it.</p>
 <div class="opt ${mode==='folder'?'on':''}"><h3>Folder on this computer</h3><p>For your laptop. Pick the ${FOLDER_NAME} folder inside Google Drive for desktop. Works with Chrome or Edge, even when you open this file by double-clicking it.</p>${fsOK?`<button class="btn" data-act="pickfolder">${mode==='folder'?'Pick a different folder':'Pick folder'}</button>`:'<p style="color:var(--late);margin:0">This browser can’t open folders. Use Chrome or Edge on a computer, or Google Drive below.</p>'}</div>
@@ -613,7 +672,7 @@ function render(){const r=route();nav(r);const ae=document.activeElement;
  if(dh)$('drawer').innerHTML=dh;$('drawer').classList.toggle('open',!!dh);$('scrim').classList.toggle('on',!!dh||$('side').classList.contains('open'));
  ro.disconnect();for(const id of ['cw','cc','cbf']){const e=$(id);if(e)ro.observe(e)}drawW();drawC();drawBF();
  const t=document.querySelector('.dtitle');if(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
- document.querySelectorAll('img[data-photo]').forEach(async im=>{const u=await B.url?.(im.dataset.photo);if(u)im.src=u;else im.style.display='none'});
+ if($('catq'))catFilter();document.querySelectorAll('img[data-photo]').forEach(async im=>{const u=await B.url?.(im.dataset.photo);if(u)im.src=u;else im.style.display='none'});
  if(ae&&ae.id==='q')ae.focus()}
 function open(coll,id){sel={coll,id};drawer='item';render();$('drawer').scrollTop=0}
 function close(){drawer=null;sel=null;render()}
@@ -680,7 +739,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 {const fs=ls.get('la-fs');if(fs)document.documentElement.style.setProperty('--fs',fs+'px')}
 {const c=ls.get('la-cache');if(c){try{S=norm(JSON.parse(c))}catch(_){}}}
 if(location.search&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.hash);
-const BUILD='2026-12-30b';
+const BUILD='2026-12-31a';
 (async()=>{if(!/^https?:$/.test(location.protocol))return;try{const t=await (await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD){const k='la-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}}}catch(_){}})();
 window.__la={applyOps,Folder,connect,get S(){return S}};
 render();
